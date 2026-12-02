@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SnackWorks Holiday Candy Challenge</title>
-<meta name="description" content="Live standings for the SnackWorks Holiday Candy Challenge: $10K in prizes for the top 19 creators.">
+<title>SnackWorks Holiday Candy Leaderboard</title>
+<meta name="description" content="Final results for the SnackWorks Holiday Candy Challenge: $10K in prizes for the top 19 creators.">
 <link rel="icon" href="assets/logo.png" onerror="this.onerror=null;this.href='logo.png'">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@500;700;800&display=swap" rel="stylesheet">
@@ -63,7 +63,9 @@ button{font-family:inherit}
 .burst{position:absolute;right:-26px;top:-30px;width:104px;height:104px;background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(12deg);clip-path:polygon(50% 0,61% 12%,76% 6%,80% 21%,95% 25%,89% 40%,100% 50%,89% 60%,95% 75%,80% 79%,76% 94%,61% 88%,50% 100%,39% 88%,24% 94%,20% 79%,5% 75%,11% 60%,0 50%,11% 40%,5% 25%,20% 21%,24% 6%,39% 12%);font-family:var(--head);font-weight:800;line-height:1;text-align:center}
 .burst b{font-size:30px}.burst span{font-size:11px;letter-spacing:.1em}
 /* countdown */
-.cd{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.cd{display:none}
+.winmsg{margin-top:26px;background:var(--lime);color:var(--plum-d);border-radius:20px;border:4px solid var(--plum-d);box-shadow:0 7px 0 var(--orange);padding:16px 22px;font-weight:700;font-size:clamp(17px,2.4vw,21px);line-height:1.35;max-width:34ch}
+#check,.what{display:none!important}
 .cd div{background:var(--cream);color:var(--plum-d);border-radius:16px;min-width:74px;padding:10px 8px 8px;text-align:center;border-bottom:5px solid var(--orange)}
 .cd b{display:block;font-family:var(--head);font-weight:800;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
 .cd span{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--indigo)}
@@ -226,9 +228,10 @@ footer p{margin:8px 0 0;opacity:.9;font-weight:700}
     </div>
     <div class="hero-in">
       <div>
-        <span class="live"><i></i>LIVE CHALLENGE · DEC 1-31</span>
-        <h1>Holiday Candy <em>Challenge<svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 40 2, 70 18, 110 9 S 190 3, 230 11 S 280 14, 298 5" fill="none" stroke="#FF7AC6" stroke-width="6" stroke-linecap="round"/></svg></em></h1>
-        <p class="lede"><b>$10K</b> in prizes for the top 19 creators. Post, sell, climb.</p>
+        <span class="live"><i></i>FINAL RESULTS · NOV 1-30</span>
+        <h1>Holiday Candy <em>Leaderboard<svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 40 2, 70 18, 110 9 S 190 3, 230 11 S 280 14, 298 5" fill="none" stroke="#FF7AC6" stroke-width="6" stroke-linecap="round"/></svg></em></h1>
+        <p class="lede">The challenge is over! 🎉 Congrats to our <b>$10K</b> prize winners.</p>
+        <div class="winmsg"><b>Winners:</b> reach out to <b>Taanisha</b> on Lark to claim your prize 💬</div>
         <div class="cd" id="cd" aria-label="Time left"><div><b id="cd-d">--</b><span>DAYS</span></div><div><b id="cd-h">--</b><span>HRS</span></div><div><b id="cd-m">--</b><span>MIN</span></div><div><b id="cd-s">--</b><span>SEC</span></div></div>
         <div class="cta"><a class="btn lime" href="#find">Find my spot</a><button class="btn ghost" id="pop" type="button">Pop the confetti 🎉</button></div>
       </div>
@@ -246,10 +249,10 @@ footer p{margin:8px 0 0;opacity:.9;font-weight:700}
   <div class="stats" id="stats"></div>
 
   <section class="sec" id="find">
-    <h2 class="rv">Where do <u>you</u> stand?</h2>
+    <h2 class="rv">Final <u>standings</u></h2>
     <div class="finder rv">
       <h3>Find your spot</h3>
-      <p>Type your TikTok handle to see your rank, your prize, and what's left to unlock.</p>
+      <p>Type your TikTok handle to see your final rank and prize.</p>
       <div class="frow"><label class="sr" for="fh">Your TikTok handle</label><input id="fh" list="hl" placeholder="@yourhandle" autocomplete="off" autocapitalize="off"><button class="btn lime" id="fgo" type="button">Check</button></div>
       <datalist id="hl"></datalist>
       <div class="fres" id="fres" aria-live="polite"></div>
@@ -270,7 +273,7 @@ footer p{margin:8px 0 0;opacity:.9;font-weight:700}
       <div class="chips" id="chips" role="group" aria-label="Filter by prize tier"></div>
     </div>
     <ol class="rows" id="rows"></ol>
-    <p class="note">Tap any creator to see their videos. Standings refresh when new sales data is added, so they're not real-time.</p>
+    <p class="note">Tap any creator to see their videos. These are the final results for the challenge.</p>
   </section>
 
   <section class="sec" id="prizes">
@@ -282,7 +285,7 @@ footer p{margin:8px 0 0;opacity:.9;font-weight:700}
   <section class="sec" id="how">
     <h2 class="rv">How to <u>win</u></h2>
     <div class="how rv">
-      <div><i>1</i>Post videos of the product from Dec 1 to Dec 31</div>
+      <div><i>1</i>Videos of the product posted from Nov 1 to Nov 30 counted</div>
       <div><i>2</i>Add the product link to every video</div>
       <div><i>3</i>Post at least the minimum videos for your tier</div>
       <div><i>4</i>The top 19 creators by GMV win</div>
@@ -351,10 +354,10 @@ function compute(cfg,vids){
 }
 function badge(c,wide){
   var cl='badge'+(wide?' wide':'');
-  if(!c.hasSales)return '<span class="'+cl+' chase">Make a sale!</span>';
-  if(c.tier&&c.qualified)return '<span class="'+cl+'">'+esc(c.tier.name)+' · '+usd(c.tier.prize)+'</span>';
-  if(c.tier){var n=c.tier.minVideos-c.count;return '<span class="'+cl+' lock">'+plural(n,'more video')+' to unlock '+usd(c.tier.prize)+'</span>'}
-  return '<span class="'+cl+' chase">Chasing top 19</span>';
+  if(!c.hasSales)return '<span class="'+cl+' chase">No sales</span>';
+  if(c.tier&&c.qualified)return '<span class="'+cl+'">Winner · '+esc(c.tier.name)+' · '+usd(c.tier.prize)+'</span>';
+  if(c.tier){var n=c.tier.minVideos-c.count;return '<span class="'+cl+' lock">Missed the '+c.tier.minVideos+'-video minimum</span>'}
+  return '<span class="'+cl+' chase">Outside top 19</span>';
 }
 function avColor(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;return AV[h%AV.length]}
 
@@ -384,7 +387,7 @@ function renderPodium(){
   [1,0,2].forEach(function(i){
     var c=top[i],n=i+1;
     if(!c){h+='<div class="pod p'+n+' empty">Spot #'+n+' is open.<br>Make a sale to grab it!</div>';return}
-    h+='<div class="pod p'+n+'" data-c="1">'+(n===1?'<span class="crown" aria-hidden="true">👑</span>':'')+'<span class="n">'+n+'</span><h3>@'+esc(c.name)+'</h3><div class="g">'+usd(c.gmv,2)+'</div><small>'+plural(c.count,'video')+(c.tier?' · '+esc(c.tier.name):'')+'</small></div>';
+    h+='<div class="pod p'+n+'" data-c="1">'+(n===1?'<span class="crown" aria-hidden="true">👑</span>':'')+'<span class="n">'+n+'</span><h3>@'+esc(c.name)+'</h3><div class="g">'+usd(c.gmv,2)+'</div><small>'+plural(c.count,'video')+(c.tier?(c.qualified?' · Winner, '+esc(c.tier.name):' · missed '+c.tier.minVideos+'-video min.'):'')+'</small></div>';
   });
   $('#podium').innerHTML=h;
 }
@@ -404,7 +407,7 @@ function renderPrizes(cfg){
   reveal();
 }
 function renderChips(cfg){
-  var ch=[['all','All']].concat(cfg.tiers.map(function(t){return[t.id,t.name]})).concat([['chasing','Chasing']]);
+  var ch=[['all','All']].concat(cfg.tiers.map(function(t){return[t.id,t.name]})).concat([['chasing','Outside top 19']]);
   $('#chips').innerHTML=ch.map(function(c){return '<button class="chip" data-f="'+c[0]+'" aria-pressed="'+(c[0]===state.filter)+'">'+esc(c[1])+'</button>'}).join('');
 }
 
@@ -415,14 +418,14 @@ function findCreator(){
   var c=state.board.filter(function(x){return x.name.toLowerCase()===q})[0];
   if(!c){box.className='fres on';box.innerHTML='<div><h4>We can\'t find @'+esc(q)+' yet</h4><ul><li>Only videos of the challenge product with the product link count.</li><li>New videos show up after the next data refresh.</li></ul></div>';return}
   var lines=[];
-  if(!c.hasSales)lines.push('Your first sale puts you on the board.');
+  if(!c.hasSales)lines.push('No sales were counted during the challenge.');
   else if(c.tier){
     var t=c.tier;
-    if(c.qualified)lines.push('You\'re in a <b style="color:#DDF23B">'+esc(t.name)+'</b> spot, worth '+usd(t.prize)+'.');
-    else lines.push('Post '+plural(t.minVideos-c.count,'more video')+' to unlock '+usd(t.prize)+' ('+esc(t.name)+').');
+    if(c.qualified)lines.push('🎉 You won a <b style="color:#DDF23B">'+esc(t.name)+'</b> prize: '+usd(t.prize)+'! Reach out to Taanisha on Lark to claim it.');
+    else lines.push('You finished in a '+esc(t.name)+' spot, but the '+usd(t.prize)+' prize needed at least '+t.minVideos+' videos and you had '+c.count+'.');
     var prev=state.board[c.rank-2];
-    if(prev&&prev.hasSales)lines.push('Next up is @'+esc(prev.name)+', about '+usd(prev.gmv-c.gmv+0.01,2)+' more GMV away.');
-  }else lines.push('You need about '+usd(c.gap,2)+' more GMV to crack the top 19.');
+    if(prev&&prev.hasSales)void 0;
+  }else lines.push('You finished outside the top 19. Thanks for posting!');
   lines.push('You have '+plural(c.count,'counted video')+' and '+usd(c.gmv,2)+' in GMV.');
   box.className='fres on';
   box.innerHTML='<div class="big"><small>RANK</small>'+(c.rank?'#'+c.rank:'–')+'</div><div><h4>@'+esc(c.name)+'</h4><ul>'+lines.map(function(l){return '<li>'+l+'</li>'}).join('')+'</ul></div>';
@@ -509,7 +512,7 @@ if(!RM&&matchMedia('(hover:hover)').matches){
   for(var i=0;i<14;i++){var s=10+Math.random()*26;h+='<span class="float" style="width:'+s+'px;height:'+s+'px;left:'+Math.random()*100+'%;top:'+Math.random()*90+'%;background:'+cs[i%5]+';animation-delay:'+(-Math.random()*9)+'s;animation-duration:'+(7+Math.random()*7)+'s;border-radius:'+(i%2?'50%':'30%')+'"></span>'}
   $('#floats').innerHTML=h;
 })();
-$('#mq').innerHTML=(function(){var t='<span>HOLIDAY CANDY CHALLENGE</span><span>✦</span><span>$10K IN PRIZES</span><span>✦</span><span>DEC 1-31</span><span>✦</span><span>TOP 19 CREATORS WIN</span><span>✦</span>';return t+t+t+t})();
+$('#mq').innerHTML=(function(){var t='<span>HOLIDAY CANDY CHALLENGE</span><span>✦</span><span>$10K IN PRIZES</span><span>✦</span><span>FINAL RESULTS</span><span>✦</span><span>TOP 19 CREATORS WIN</span><span>✦</span>';return t+t+t+t})();
 reveal();
 
 /* load (works whether files are in folders or loose at the top level) */
